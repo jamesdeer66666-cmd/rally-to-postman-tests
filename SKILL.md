@@ -5,6 +5,10 @@ description: "Given Rally story, defect, or test case IDs (US/DE/TC) or a featur
 
 # Rally to Postman test drafting
 
+## Demo version note
+
+This repo ships a simplified `rally_fetch.py` that handles one card per run, plus `--scope`, `--out` and `--demo`. The feature workflow (`--all`), milestone briefs (`--milestone`), several IDs in one command, `--keywords`, `--no-deps`, child test cases, discussion comments, dependency lookup and related-code sections are full-version only. If the user asks for one of these and `python rally_fetch.py --help` does not list it, say it is not available in this version and offer the closest option, such as running the single-card command once per card. Do not invent flags or output the script does not produce.
+
 Use this when the user gives Rally FormattedIDs (for example US000001, DE00001, TC0001) or a feature ID (for example F00001) and wants Postman requests to test them.
 
 ## Help and documentation
@@ -13,8 +17,8 @@ If the user asks for help, how to use this, what the commands are, or where the 
 
 Quick commands, run from the tool folder:
 
-- Brief for one or more cards: `python rally_fetch.py <IDs> --scope "<scope>" --out Briefs\<ID>_brief.md`
-- Briefs for a feature: `python rally_fetch.py F<number> --all --out Briefs\F<number>`
+- Brief for a card (several IDs in one command: full version only): `python rally_fetch.py <IDs> --scope "<scope>" --out Briefs\<ID>_brief.md`
+- Briefs for a feature (full version only): `python rally_fetch.py F<number> --all --out Briefs\F<number>`
 - Lint a spec: `python lint_spec.py specs\<ID>.json --brief Briefs\<ID>_brief.md`
 - Build the collection: `python build_collection.py specs\<ID>.json --brief Briefs\<ID>_brief.md --out Briefs`
 
@@ -31,7 +35,7 @@ The tool lives in the folder this skill is installed from. It contains:
 
 Run scripts from the tool folder. Write briefs to Briefs\. Write collections to Briefs\ unless the user names another folder. Never write briefs or collections into the tool folder itself.
 
-## Feature (F-number) workflow
+## Feature (F-number) workflow (full version only)
 
 Use this when the user gives a feature ID such as F00001 and wants briefs for all of its stories and defects.
 
