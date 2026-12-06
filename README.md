@@ -1,6 +1,6 @@
 # rally-to-postman-tests: how the workflow works
 
-> **About this repo:** `rally_fetch.py` here is a simplified demo that handles a single card and has a `--demo` mode that needs no Rally access. The `--all`, `--milestone`, `--keywords` and dependency options described below are not implemented in it. The specs, templates and briefs in `specs/`, `templates/` and `examples/` are made-up placeholders that show the format.
+> **About this repo:** `rally_fetch.py` here is a simplified demo that handles a single card and has a `--demo` mode that needs no Rally access. The guide below describes the full workflow, and anything marked *(full version only)* is not implemented in this demo. The specs, templates and briefs in `specs/`, `templates/` and `examples/` are made-up placeholders that show the format.
 >
 > Try it without Rally:
 >
@@ -17,7 +17,7 @@ This guide explains the Rally-to-Postman workflow: what each script does, how to
 
 The tool turns Rally user stories, defects, and test cases into a Postman v2.1 collection that tests a REST API. It runs in three stages:
 
-1. **Brief.** `rally_fetch.py` reads the Rally card (read-only) and writes a markdown brief with the acceptance criteria, child test cases, discussion comments, dependencies, and related source code from your API repo.
+1. **Brief.** `rally_fetch.py` reads the Rally card (read-only) and writes a markdown brief with the acceptance criteria. The full version also adds child test cases, discussion comments, dependencies, and related source code from your API repo.
 2. **Spec.** A person or Claude reads the brief and writes a JSON spec in `specs\`. The spec lists each request, which acceptance criteria it covers, and what to assert. This is the judgment step.
 3. **Collection.** `build_collection.py` turns the spec into a Postman collection and checks that every in-scope criterion is covered. `lint_spec.py` checks the spec before that.
 
@@ -34,7 +34,7 @@ Nothing in this workflow writes to Rally.
 | `specs\<ID>.json` | One spec per story. |
 | `templates\*.json` | Request body templates, such as `rate_body.json` and `import_body.json`. |
 | `Briefs\` | Briefs and collections. Feature folders go here too, for example `Briefs\F00001\`. |
-| `.env` | Holds `RALLY_API_KEY` and optionally `RALLY_BASE_URL` and `RATING_REPO_PATH`. Keep it private. |
+| `.env` | Holds `RALLY_API_KEY` and optionally `RALLY_BASE_URL`, plus `RATING_REPO_PATH` *(full version only)*. Keep it private. |
 
 ## Setup (one time)
 
@@ -45,19 +45,19 @@ RALLY_API_KEY=your-key-here
 RATING_REPO_PATH=C:\path\to\your-api-repo
 ```
 
-`RATING_REPO_PATH` is optional. If it is set, each brief includes a "Related code" section with matching source files from the API repo checkout. The scripts use only the Python standard library, so there is nothing to install. Run every command from the tool folder.
+`RATING_REPO_PATH` is optional and *(full version only)*. If it is set, each brief includes a "Related code" section with matching source files from the API repo checkout. The scripts use only the Python standard library, so there is nothing to install. Run every command from the tool folder.
 
 ## Running the scripts
 
-### 1. Make briefs for one or more cards
+### 1. Make a brief for a card
 
 ```
-python rally_fetch.py US000002 DE00002 --scope "Rate + Import criteria only" --out Briefs\US000002_brief.md
+python rally_fetch.py US000002 --scope "Rate + Import criteria only" --out Briefs\US000002_brief.md
 ```
 
-Use one output file per card. For several cards at once, run the command once per card. `--scope` is optional and goes at the top of the brief. `--keywords "word1,word2"` adds search terms for the related-code section. `--no-deps` skips the dependency lookup.
+This demo takes one card per run, so run it once per card. `--scope` is optional and goes at the top of the brief. `--demo` uses a built-in sample card instead of calling Rally. *(Full version only: several card IDs in one command, `--keywords "word1,word2"` for the related-code section, and `--no-deps` to skip the dependency lookup.)*
 
-### 2. Make briefs for a whole feature
+### 2. Make briefs for a whole feature *(full version only)*
 
 ```
 python rally_fetch.py F00001 --all --out Briefs\F00001
@@ -65,7 +65,7 @@ python rally_fetch.py F00001 --all --out Briefs\F00001
 
 This writes one `<ID>_brief.md` per story and defect in the feature, plus `F00001_index.md`, which is a table of those cards. Add `--index-only` to write only the index, which is useful for picking cards before you spend time on briefs. The script stops at 100 stories and 100 defects. A "Fetch warnings" section at the end of the index reports any failures.
 
-### 2b. Make briefs for a milestone
+### 2b. Make briefs for a milestone *(full version only)*
 
 ```
 python rally_fetch.py --milestone MI0001 --out Briefs\MI0001
