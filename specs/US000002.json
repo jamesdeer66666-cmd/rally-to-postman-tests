@@ -1,0 +1,62 @@
+{
+  "story": "US000002",
+  "version": "v1",
+  "collection_name": "US000002 - Example coverage validation",
+  "description": "Placeholder spec showing the format. Field names, paths and values are made up.",
+  "coverage_type": "ExampleCoverage",
+  "bodies": {
+    "rate": "templates/rate_body.json"
+  },
+  "exempt": {
+    "AC4": "Not testable through the API in this example"
+  },
+  "folders": [
+    {
+      "name": "Rate",
+      "description": "Requests for the Rate criteria",
+      "requests": [
+        {
+          "name": "Rate with a valid deductible",
+          "covers": ["AC1"],
+          "body": "rate",
+          "path": "/api/v1/tenants/{{tenantId}}/rate",
+          "description": "AC1: a valid deductible is accepted.",
+          "assert": [
+            {"type": "status", "code": 200},
+            {"type": "no_error"}
+          ]
+        },
+        {
+          "name": "Rate with the deductible removed",
+          "covers": ["AC2"],
+          "body": "rate",
+          "path": "/api/v1/tenants/{{tenantId}}/rate",
+          "coverage": {"unset": ["deductible"]},
+          "description": "AC2: a missing deductible produces a validation flag.",
+          "assert": [
+            {"type": "status_range", "min": 200, "max": 299},
+            {"type": "knockout", "property": "deductible", "expect": "present"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Import",
+      "description": "Requests for the Import criteria",
+      "requests": [
+        {
+          "name": "Import with a long waiting period",
+          "covers": ["AC3"],
+          "body": "rate",
+          "path": "/api/v1/tenants/{{tenantId}}/import",
+          "coverage": {"set": {"waitingPeriod": 120}},
+          "test_name": "Verify Import accepts a long waiting period",
+          "description": "AC3: import does not reject a long waiting period.",
+          "assert": [
+            {"type": "status_range", "min": 200, "max": 299}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "quoteId": "EXAMPLE-0001",
+  "coverages": [
+    {
+      "type": "ExampleCoverage",
+      "limit": 100000,
+      "deductible": 500,
+      "waitingPeriod": 72
+    }
+  ]
+}

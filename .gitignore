@@ -1,0 +1,5 @@
+.env
+Briefs/
+__pycache__/
+*.pyc
+*.postman_collection.json
